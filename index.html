@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Task Management System</h1>
+
+    <!-- Progress Bar -->
+    <div class="progress-box">
+        <div id="progressBar"></div>
+    </div>
+
+    <!-- Task Input Section -->
+    <div class="task-input">
+
+        <input type="text" id="title" placeholder="Task Title">
+
+        <textarea id="description" placeholder="Task Description"></textarea>
+
+        <!-- Assign Team Member -->
+        <select id="assignedTo">
+            <option value="">Assign To</option>
+            <option>Shruti</option>
+            <option>Rahul</option>
+            <option>Priya</option>
+            <option>Amit</option>
+        </select>
+
+        <!-- Task Status -->
+        <select id="status">
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <input type="date" id="dueDate">
+
+        <button onclick="addTask()">Add Task</button>
+
+    </div>
+
+    <!-- Search Bar -->
+    <input 
+        type="text" 
+        id="searchTask" 
+        placeholder="Search task..." 
+        onkeyup="displayTasks()"
+        class="search-bar"
+    >
+
+    <!-- Filters -->
+    <div class="filters">
+        <button onclick="filterTasks('all')">All</button>
+        <button onclick="filterTasks('completed')">Completed</button>
+        <button onclick="filterTasks('pending')">Pending</button>
+    </div>
+
+    <!-- Task List -->
+    <ul id="taskList"></ul>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
